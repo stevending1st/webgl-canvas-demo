@@ -43,7 +43,9 @@ export const useScrollPosition = () => {
     };
   }, []);
 
+  // eslint-disable-next-line react-hooks/refs
   return {
+    // eslint-disable-next-line react-hooks/refs
     ...scrollPositionRef.current,
     getScrollPosition,
     isInitialized,

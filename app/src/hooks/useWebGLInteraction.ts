@@ -26,7 +26,7 @@ type InteractionUniforms = {
 };
 
 export function useWebGLInteraction(
-  elementRef: React.RefObject<HTMLElement> | HTMLElement | null,
+  elementRef: React.RefObject<HTMLElement | null> | HTMLElement | null,
   options: { smoothHover?: boolean } = {},
 ): InteractionUniforms {
   const { smoothHover = false } = options;

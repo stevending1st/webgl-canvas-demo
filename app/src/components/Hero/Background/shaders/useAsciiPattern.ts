@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability */
 import {
   quadCamera,
   quadGeometry,
@@ -573,7 +574,10 @@ export function useAsciiPattern({
       uniforms.uTime.value = timeRef.current;
       uniforms.uImage.value = imageTexture;
       uniforms.uImageDimensions.value = imageTexture?.image
-        ? new THREE.Vector2(imageTexture.image.width as number, imageTexture.image.height as number)
+        ? new THREE.Vector2(
+            (imageTexture.image as { width: number; height: number }).width,
+            (imageTexture.image as { width: number; height: number }).height,
+          )
         : new THREE.Vector2(1, 1);
       uniforms.uDeformTexture.value = deformTexture?.read.texture ?? null;
       uniforms.uBrightness.value = brightnessMotion.get();

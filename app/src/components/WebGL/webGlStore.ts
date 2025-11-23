@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import * as THREE from 'three';
 
 export type WebGLElement = {
   element: HTMLDivElement;

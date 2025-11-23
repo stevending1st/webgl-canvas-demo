@@ -1,6 +1,6 @@
 'use client';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { memo, useCallback, useLayoutEffect, useRef } from 'react';
+import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { useWebGLStore, WebGLElement, WebGLStore } from './webGlStore';
@@ -51,17 +51,17 @@ function SceneWrapper({ updateScroll, resolution, scrollOffset }: SceneProps) {
 export function WebGLCanvas() {
   const { getScrollPosition } = useScrollPosition();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const resolution = useRef(new THREE.Vector2(1, 1));
-  const scrollOffset = useRef(new THREE.Vector2(0, 0));
+  const [resolution, setResolution] = useState(() => new THREE.Vector2(1, 1));
+  const [scrollOffset, setScrollOffset] = useState(() => new THREE.Vector2(0, 0));
 
   const updateScroll = useCallback(() => {
     if (!wrapperRef.current) return;
 
     const { scrollTop, scrollX } = getScrollPosition();
+    const newOffset = new THREE.Vector2(scrollX, scrollTop - window.innerHeight * PADDING);
+    setScrollOffset(newOffset);
 
-    scrollOffset.current.set(scrollX, scrollTop - window.innerHeight * PADDING);
-
-    wrapperRef.current.style.transform = `translate3d(${scrollOffset.current.x}px, ${scrollOffset.current.y}px, 0)`;
+    wrapperRef.current.style.transform = `translate3d(${newOffset.x}px, ${newOffset.y}px, 0)`;
   }, [getScrollPosition]);
 
   useLayoutEffect(() => {
@@ -69,7 +69,8 @@ export function WebGLCanvas() {
       if (!wrapperRef.current) return;
       const vw = window.innerWidth;
       const canvasHeight = window.innerHeight * (1 + PADDING * 2);
-      resolution.current.set(vw, canvasHeight);
+      const newResolution = new THREE.Vector2(vw, canvasHeight);
+      setResolution(newResolution);
       wrapperRef.current.style.width = `${vw}px`;
       wrapperRef.current.style.height = `${canvasHeight}px`;
     };
@@ -86,8 +87,8 @@ export function WebGLCanvas() {
       <Canvas camera={{ position: [0, 0, 1] }}>
         <WebGlTunnelOut />
         <SceneWrapper
-          scrollOffset={scrollOffset.current}
-          resolution={resolution.current}
+          scrollOffset={scrollOffset}
+          resolution={resolution}
           updateScroll={updateScroll}
         />
       </Canvas>

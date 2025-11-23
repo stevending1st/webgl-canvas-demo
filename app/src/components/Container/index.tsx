@@ -12,7 +12,8 @@ type ContainerProps = {
 
 // TODO: check gap?
 export default function Container({ children, as, className, id }: ContainerProps) {
-  const Tag = as ?? 'div';
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Tag = (as ?? 'div') as any;
   return (
     <Tag
       className={classNames(
