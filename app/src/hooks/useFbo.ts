@@ -1,11 +1,11 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import type { RenderTargetOptions } from 'three';
+import type { WebGLRenderTargetOptions } from 'three';
 
 export function useFBO(
   width: number,
   height: number,
-  options: RenderTargetOptions,
+  options: WebGLRenderTargetOptions,
 ): THREE.WebGLRenderTarget {
   const target = useMemo(() => {
     const fbo = new THREE.WebGLRenderTarget(width, height, options);

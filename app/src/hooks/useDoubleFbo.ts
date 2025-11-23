@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import type { RenderTargetOptions } from 'three';
+import type { WebGLRenderTargetOptions } from 'three';
 
 // TODO create vanilla versions
 
@@ -17,7 +17,7 @@ export class DoubleFBO {
 
   public write: THREE.WebGLRenderTarget;
 
-  constructor(width: number, height: number, options: RenderTargetOptions) {
+  constructor(width: number, height: number, options: WebGLRenderTargetOptions) {
     this.read = new THREE.WebGLRenderTarget(width, height, options);
     this.write = new THREE.WebGLRenderTarget(width, height, options);
   }
@@ -50,7 +50,7 @@ export class DoubleFBO {
 export function useDoubleFBO(
   width: number,
   height: number,
-  options: RenderTargetOptions,
+  options: WebGLRenderTargetOptions,
 ): DoubleFBO {
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const fbo = useMemo(() => new DoubleFBO(width, height, options), []); // eslint-disable-line react-hooks/exhaustive-deps
