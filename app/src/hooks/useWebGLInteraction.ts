@@ -69,6 +69,7 @@ export function useWebGLInteraction(
     if (Math.abs(diff) > 0.001) {
       animation.hoverProgress += diff * speed;
       uniforms.u_isHovered.value = animation.hoverProgress;
+      // eslint-disable-next-line react-hooks/immutability
       animation.animationFrameId = requestAnimationFrame(animateHover);
     } else {
       animation.hoverProgress = animation.targetHover;

@@ -14,6 +14,7 @@ export function useShader<U extends Record<string, IUniform> = Record<string, ne
   parameters: Omit<ShaderMaterialParameters, 'uniforms'>,
   uniforms: U = {} as U,
 ): ShaderProgram<U> {
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const program = useMemo(() => {
     const p = new ShaderMaterial({
       ...parameters,
@@ -41,6 +42,7 @@ export function useRawShader<U extends Record<string, IUniform> = Record<string,
   parameters: Omit<ShaderMaterialParameters, 'uniforms'>,
   uniforms: U = {} as U,
 ): RawShaderProgram<U> {
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const program = useMemo(() => {
     const p = new RawShaderMaterial({
       ...parameters,
