@@ -167,19 +167,13 @@ export function WebGLShader({
   }
 
   return (
-    // eslint-disable-next-line react/no-unknown-property
     <mesh ref={meshRef} frustumCulled={false}>
-      {/* eslint-disable-next-line react/no-unknown-property */}
       <planeGeometry args={[1, 1, 1, 1] as const} />
       <shaderMaterial
         ref={materialRef}
-        // eslint-disable-next-line react/no-unknown-property
         uniforms={uniforms}
-        // eslint-disable-next-line react/no-unknown-property
         vertexShader={commonVertex}
-        // eslint-disable-next-line react/no-unknown-property
         fragmentShader={fragmentShader}
-        // eslint-disable-next-line react/no-unknown-property
         side={THREE.DoubleSide}
       />
     </mesh>
