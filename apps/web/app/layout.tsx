@@ -1,7 +1,5 @@
 import './global.css';
 
-import AppProviders from 'apps/web/app/AppProviders';
-
 import localFont from 'next/font/local';
 import { Inter, Inter_Tight, Roboto_Mono } from 'next/font/google';
 
@@ -231,9 +229,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
 
-      <body className="flex min-h-screen flex-col antialiased">
-        <AppProviders>{children}</AppProviders>
-      </body>
+      <body className="flex min-h-screen flex-col antialiased">{children}</body>
     </html>
   );
 }

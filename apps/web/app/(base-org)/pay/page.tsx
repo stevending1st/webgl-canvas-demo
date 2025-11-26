@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import AnalyticsProvider from '../../../contexts/Analytics';
 import Hero from 'apps/web/src/components/base-org/BasePay/Hero';
 import OneClickCheckout from 'apps/web/src/components/base-org/BasePay/OneClickCheckout';
 import BuyRealThings from 'apps/web/src/components/base-org/BasePay/BuyRealThings';
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 export default async function Pay() {
   return (
-    <AnalyticsProvider context="base_pay">
+    <>
       <div id="webgl-canvas" className="absolute left-0 top-0 h-full w-full overflow-hidden">
         <div className="-z-1 h-full w-full">
           <WebGLCanvas />
@@ -42,6 +41,6 @@ export default async function Pay() {
           </div>
         </div>
       </Container>
-    </AnalyticsProvider>
+    </>
   );
 }
