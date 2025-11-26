@@ -116,8 +116,6 @@ const contentSecurityPolicy = {
     isE2ETest ? 'http://localhost:8545/' : isLocalDevelopment ? 'http://localhost:3000/' : '',
     'https://flag.lab.amplitude.com/sdk/v2/flags',
     'https://api.lab.amplitude.com/sdk/v2/vardata',
-    'https://browser-intake-datadoghq.com', // datadog
-    'https://*.datadoghq.com', //datadog
     'https://translate.googleapis.com', // Let user translate our website
     'https://sdk-api.neynar.com/', // Neynar API
     'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.33.0/dist/dotlottie-player.wasm', // lottie player for profile pages
@@ -133,7 +131,6 @@ const contentSecurityPolicy = {
     'wss://metamask-sdk.api.cx.metamask.io', // MetaMask SDK websocket
     'https://metamask-sdk.api.cx.metamask.io', // MetaMask SDK API
   ],
-  'frame-src': ['https://p.datadoghq.com', walletconnectDomains],
   'frame-ancestors': ["'self'", baseXYZDomains],
   'form-action': ["'self'", baseXYZDomains],
   'img-src': [
