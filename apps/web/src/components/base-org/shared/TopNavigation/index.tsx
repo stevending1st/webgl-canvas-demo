@@ -7,7 +7,6 @@ import AnalyticsProvider from 'apps/web/contexts/Analytics';
 import logo from 'apps/web/src/components/base-org/shared/TopNavigation/assets/logo.svg';
 import MenuDesktop from 'apps/web/src/components/base-org/shared/TopNavigation/MenuDesktop';
 import MenuMobile from 'apps/web/src/components/base-org/shared/TopNavigation/MenuMobile';
-import { DynamicWrappedGasPriceDropdown } from 'apps/web/src/components/base-org/shared/TopNavigation/GasPriceDropdown';
 import {
   ConnectWalletButtonVariants,
   DynamicWrappedConnectWalletButton,
@@ -183,7 +182,6 @@ export default function TopNavigation() {
             <Link href="/" className="flex min-h-[3rem] min-w-[3rem]">
               <Image src={logo as StaticImageData} alt="Base Logo" />
             </Link>
-            {showGasDropdownAndConnectWallet && <DynamicWrappedGasPriceDropdown />}
           </div>
 
           <div className="hidden md:inline-block">

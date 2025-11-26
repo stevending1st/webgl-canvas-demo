@@ -19,7 +19,6 @@ import {
   ButtonSizes,
   ButtonVariants,
 } from 'apps/web/src/components/Button/Redesign/Button';
-import { DynamicWrappedGasPriceDropdownItem } from 'apps/web/src/components/Layout/Navigation/GasPriceDropdown';
 
 const navItemVariants = {
   initial: { opacity: 0, x: -20 },
@@ -82,11 +81,10 @@ export default function MobileNav({ className }: { className?: string }) {
         className,
       )}
     >
-      <Link href="/" className="flex justify-between items-center w-fit">
+      <Link href="/" className="flex w-fit items-center justify-between">
         <MobileLogo className="size-10" />
       </Link>
-      <div className="flex gap-2 items-center">
-        <DynamicWrappedGasPriceDropdownItem />
+      <div className="flex items-center gap-2">
         <Dialog.Root open={isMobileMenuOpen} onOpenChange={handleToggleMenu}>
           <Dialog.Trigger
             aria-label="Toggle menu"
@@ -114,9 +112,9 @@ export default function MobileNav({ className }: { className?: string }) {
 
               <div className="pointer-events-none absolute inset-0 -top-[72px] -z-10 h-[calc(100dvh+72px)] w-full bg-white dark:bg-black" />
 
-              <nav className="flex flex-col flex-1 h-full">
+              <nav className="flex h-full flex-1 flex-col">
                 {isBrand ? (
-                  <div className="flex relative flex-col flex-1 h-full">
+                  <div className="relative flex h-full flex-1 flex-col">
                     <ul className="ml-4 mt-3 flex flex-col gap-2.5 overflow-y-auto md:mb-10 md:ml-6">
                       <AnimatePresence>
                         {isMobileMenuOpen &&
@@ -149,7 +147,7 @@ export default function MobileNav({ className }: { className?: string }) {
                       </AnimatePresence>
                     </ul>
 
-                    <div className="flex flex-col gap-3 px-4 pb-4 mt-auto md:px-6">
+                    <div className="mt-auto flex flex-col gap-3 px-4 pb-4 md:px-6">
                       <AnimatePresence>
                         {isMobileMenuOpen && (
                           <motion.div
@@ -168,7 +166,7 @@ export default function MobileNav({ className }: { className?: string }) {
                                 prefetch={false}
                                 download="/base-brand.zip"
                                 href="/base-brand.zip"
-                                className="w-full h-10"
+                                className="h-10 w-full"
                               >
                                 Download Brand Assets
                               </Link>
@@ -192,7 +190,7 @@ export default function MobileNav({ className }: { className?: string }) {
 
 function MenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="grid relative place-items-center rounded-md size-10 bg-base-gray-30 will-change-transform">
+    <div className="relative grid size-10 place-items-center rounded-md bg-base-gray-30 will-change-transform">
       <div
         className={classNames(
           'ease-[cubic-bezier(0.4,0.2,0,1)] absolute size-5 h-[1px] bg-black transition-all duration-300',
