@@ -9,7 +9,7 @@ export default async function Pay() {
     <div className="text-black bg-white transition-colors">
       <div className="min-w-screen relative mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 selection:bg-blue-5 selection:text-base-blue lg:grid-cols-[13.438rem_1fr]">
         <main className="mx-auto flex w-full max-w-[clamp(1024px,calc(1024px+(100vw-1024px)*0.25),1248px)] justify-center px-4 md:px-6 lg:col-start-2 lg:px-8">
-          <div id="webgl-canvas" className="absolute left-0 top-0 h-full w-full overflow-hidden">
+          <div id="webgl-canvas" className="fixed left-0 top-0 w-screen h-screen overflow-hidden">
             <div className="-z-1 h-full w-full">
               <WebGLCanvas />
             </div>
