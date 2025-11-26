@@ -1,4 +1,3 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import {
   registrationTransitionDuration,
@@ -18,7 +17,6 @@ import {
   textRecordsSocialFieldsEnabled,
 } from 'apps/web/src/utils/usernames';
 import classNames from 'classnames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useEffect, useState } from 'react';
 
 export enum FormSteps {
@@ -32,7 +30,6 @@ export default function RegistrationProfileForm() {
   const [transitionStep, setTransitionStep] = useState<boolean>(false);
   const { logError } = useErrors();
   const { redirectToProfile, selectedNameFormatted } = useRegistration();
-  const { logEventWithContext } = useAnalytics();
 
   const {
     updateTextRecords,
@@ -134,9 +131,7 @@ export default function RegistrationProfileForm() {
     </div>
   );
 
-  useEffect(() => {
-    logEventWithContext(`registration_profile_form_step_${currentFormStep}`, ActionType.change);
-  }, [currentFormStep, logEventWithContext]);
+  useEffect(() => {}, [currentFormStep]);
 
   return (
     <form className={formClasses}>
@@ -182,7 +177,7 @@ export default function RegistrationProfileForm() {
       >
         {currentFormStep === FormSteps.Keywords ? "I'm done" : 'Next'}
       </Button>
-      {writeTextRecordsError && <TransactionError error={writeTextRecordsError} />}
+      {writeTextRecordsError ? <TransactionError error={String(writeTextRecordsError)} /> : null}
     </form>
   );
 }

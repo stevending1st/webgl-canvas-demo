@@ -1,4 +1,3 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useRegistration } from 'apps/web/src/components/Basenames/RegistrationContext';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
 import {
@@ -8,7 +7,6 @@ import {
   socialPlatformIconName,
   socialPlatformShareLinkFunction,
 } from 'apps/web/src/utils/socialPlatforms';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import Link from 'next/link';
 
 import { useCallback } from 'react';
@@ -17,7 +15,6 @@ export const socialPlatformsEnabled = [SocialPlatform.Farcaster, SocialPlatform.
 
 function SocialPlatformButton({ socialPlatform }: { socialPlatform: SocialPlatform }) {
   const { selectedName } = useRegistration();
-  const { logEventWithContext } = useAnalytics();
   const popupWidth = 600;
   const popupHeight = 600;
   const text = [
@@ -40,10 +37,9 @@ function SocialPlatformButton({ socialPlatform }: { socialPlatform: SocialPlatfo
   const onClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault();
-      logEventWithContext(`share_on_social_${socialPlatform}`, ActionType.click);
       if (shareLink) window.open(shareLink, '_blank', options);
     },
-    [logEventWithContext, socialPlatform, shareLink, options],
+    [socialPlatform, shareLink, options],
   );
 
   if (!shareLink) return null;

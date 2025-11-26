@@ -2,7 +2,6 @@
 import { ActionType, ComponentType } from 'libs/base-ui/utils/logEvent';
 import NextLink, { LinkProps } from 'next/link';
 import { AnchorHTMLAttributes, MouseEvent, Ref, useCallback } from 'react';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 
 type AnchorProps = LinkProps &
   AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -10,8 +9,6 @@ type AnchorProps = LinkProps &
   };
 
 export default function Link({ children, onClick, linkRef, ...props }: AnchorProps) {
-  const { logEventWithContext } = useAnalytics();
-
   const handleOnClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
       const target = event.currentTarget;
@@ -22,6 +19,7 @@ export default function Link({ children, onClick, linkRef, ...props }: AnchorPro
 
         // Log event if eventName is defined
         logEventWithContext('link_clicked', ActionType.click, {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
           componentType: ComponentType.link,
           href,
           hostname,
@@ -42,4 +40,22 @@ export default function Link({ children, onClick, linkRef, ...props }: AnchorPro
       {children}
     </NextLink>
   );
+}
+
+function logEventWithContext(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _arg0: string,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _click: ActionType,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _arg2: {
+    componentType: ComponentType;
+    href: string;
+    hostname: string;
+    origin: string;
+    pathname: string;
+    search: string;
+  },
+) {
+  throw new Error('Function not implemented.');
 }

@@ -1,4 +1,3 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { UsernamePill } from 'apps/web/src/components/Basenames/UsernamePill';
 import { UsernamePillVariants } from '../UsernamePill/types';
 import UsernameProfileCard from 'apps/web/src/components/Basenames/UsernameProfileCard';
@@ -35,26 +34,16 @@ export default function UsernameProfileSidebar() {
   const { address } = useAccount();
   const { basenameChain } = useBasenameChain(profileUsername);
   const { logError } = useErrors();
-  const { logEventWithContext } = useAnalytics();
   const router = useRouter();
 
   const toggleSettings = useCallback(() => {
     if (!currentWalletIsProfileEditor) return;
-    logEventWithContext('profile_edit_modal_open', ActionType.render);
     setShowProfileSettings(!showProfileSettings);
-  }, [
-    currentWalletIsProfileEditor,
-    logEventWithContext,
-    setShowProfileSettings,
-    showProfileSettings,
-  ]);
+  }, [currentWalletIsProfileEditor, setShowProfileSettings, showProfileSettings]);
 
   const handleExtendRegistration = useCallback(() => {
-    logEventWithContext('extend_registration_button_clicked', ActionType.click, {
-      context: 'profile_sidebar',
-    });
     router.push(`/name/${profileUsername}/renew`);
-  }, [logEventWithContext, profileUsername, router]);
+  }, [profileUsername, router]);
 
   const { existingTextRecords } = useReadBaseEnsTextRecords({
     username: profileUsername,

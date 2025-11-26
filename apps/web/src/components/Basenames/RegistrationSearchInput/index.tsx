@@ -1,5 +1,4 @@
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useRegistration } from 'apps/web/src/components/Basenames/RegistrationContext';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
 import Input from 'apps/web/src/components/Input';
@@ -7,7 +6,6 @@ import { useFocusWithin } from 'apps/web/src/hooks/useFocusWithin';
 import { useIsNameAvailable } from 'apps/web/src/hooks/useIsNameAvailable';
 import { formatBaseEthDomain, validateEnsDomainName } from 'apps/web/src/utils/usernames';
 import classNames from 'classnames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 import useBasenameChain from 'apps/web/src/hooks/useBasenameChain';
@@ -19,7 +17,6 @@ export default function RegistrationSearchInput({
   placeholder,
 }: RegistrationSearchInputProps) {
   const { ref, focused } = useFocusWithin<HTMLFieldSetElement>();
-  const { logEventWithContext } = useAnalytics();
   const [search, setSearch] = useState<string>('');
   const inputRef = useRef<HTMLInputElement>(null);
   const [headerBackground, setHeaderBackground] = useState(true);
@@ -218,19 +215,6 @@ export default function RegistrationSearchInput({
   useEffect(() => {
     setSearchInputFocused(resetBackground);
   }, [resetBackground, setSearchInputFocused]);
-
-  useEffect(() => {
-    if (debouncedSearch.length > 2 && invalidWithMessage) {
-      // Log invalid
-      logEventWithContext('search_available_name_invalid', ActionType.error, { error: message });
-    }
-  }, [
-    debouncedSearch.length,
-    invalidWithMessage,
-    logEventWithContext,
-    message,
-    setSearchInputFocused,
-  ]);
 
   const selectName = useCallback(() => {
     handleSelectName(debouncedSearch);

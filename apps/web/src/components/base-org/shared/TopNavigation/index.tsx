@@ -3,7 +3,6 @@
 import { Suspense } from 'react';
 import Image, { StaticImageData } from 'next/image';
 import { usePathname } from 'next/navigation';
-import AnalyticsProvider from 'apps/web/contexts/Analytics';
 import logo from 'apps/web/src/components/base-org/shared/TopNavigation/assets/logo.svg';
 import MenuDesktop from 'apps/web/src/components/base-org/shared/TopNavigation/MenuDesktop';
 import MenuMobile from 'apps/web/src/components/base-org/shared/TopNavigation/MenuMobile';
@@ -174,36 +173,34 @@ export default function TopNavigation() {
   const pathname = usePathname();
   const showGasDropdownAndConnectWallet = !cryptoExcludedPaths.includes(pathname ?? '');
   return (
-    <AnalyticsProvider context="navbar">
-      <nav className="fixed top-0 z-50 w-full shrink-0 px-[1rem] py-4 md:px-[1.5rem] lg:px-[2rem]">
-        <div className="flex w-full items-center justify-between gap-2">
-          {/* Logo and Gas price section */}
-          <div className="relative z-20 flex items-center gap-4 md:min-w-[16rem]">
-            <Link href="/" className="flex min-h-[3rem] min-w-[3rem]">
-              <Image src={logo as StaticImageData} alt="Base Logo" />
-            </Link>
-          </div>
-
-          <div className="hidden md:inline-block">
-            <MenuDesktop links={links} />
-          </div>
-
-          <div className="mr-auto inline-block md:hidden">
-            <MenuMobile links={links} />
-          </div>
-
-          {/* Connect Wallet button */}
-          <div className="flex items-center justify-end gap-3 md:min-w-[16rem]">
-            {showGasDropdownAndConnectWallet && (
-              <Suspense>
-                <DynamicWrappedConnectWalletButton
-                  connectWalletButtonVariant={ConnectWalletButtonVariants.BaseOrg}
-                />
-              </Suspense>
-            )}
-          </div>
+    <nav className="fixed top-0 z-50 w-full shrink-0 px-[1rem] py-4 md:px-[1.5rem] lg:px-[2rem]">
+      <div className="flex w-full items-center justify-between gap-2">
+        {/* Logo and Gas price section */}
+        <div className="relative z-20 flex items-center gap-4 md:min-w-[16rem]">
+          <Link href="/" className="flex min-h-[3rem] min-w-[3rem]">
+            <Image src={logo as StaticImageData} alt="Base Logo" />
+          </Link>
         </div>
-      </nav>
-    </AnalyticsProvider>
+
+        <div className="hidden md:inline-block">
+          <MenuDesktop links={links} />
+        </div>
+
+        <div className="mr-auto inline-block md:hidden">
+          <MenuMobile links={links} />
+        </div>
+
+        {/* Connect Wallet button */}
+        <div className="flex items-center justify-end gap-3 md:min-w-[16rem]">
+          {showGasDropdownAndConnectWallet && (
+            <Suspense>
+              <DynamicWrappedConnectWalletButton
+                connectWalletButtonVariant={ConnectWalletButtonVariants.BaseOrg}
+              />
+            </Suspense>
+          )}
+        </div>
+      </div>
+    </nav>
   );
 }

@@ -8,7 +8,6 @@ import { Icon } from 'apps/web/src/components/Icon/Icon';
 import classNames from 'classnames';
 import logo from './assets/logo.svg';
 import Image, { StaticImageData } from 'next/image';
-import AnalyticsProvider from 'apps/web/contexts/Analytics';
 import Link from 'apps/web/src/components/Link';
 
 type MenuMobileProps = {
@@ -58,7 +57,7 @@ function MenuMobileButton({
   );
 
   return (
-    <AnalyticsProvider context={link.analyticContext}>
+    <>
       <button
         type="button"
         onClick={onClickHandler}
@@ -94,7 +93,7 @@ function MenuMobileButton({
           ))}
         </ul>
       </div>
-    </AnalyticsProvider>
+    </>
   );
 }
 

@@ -1,4 +1,3 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import { PremiumExplainerModal } from 'apps/web/src/components/Basenames/PremiumExplainerModal';
 import { useRegistration } from 'apps/web/src/components/Basenames/RegistrationContext';
@@ -23,7 +22,6 @@ import {
   REGISTER_CONTRACT_ADDRESSES,
 } from 'apps/web/src/utils/usernames';
 import classNames from 'classnames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { ChangeEvent, useCallback, useState } from 'react';
 import { formatEther, zeroAddress } from 'viem';
 import { useAccount, useBalance, useReadContract, useSwitchChain } from 'wagmi';
@@ -36,7 +34,6 @@ export default function RegistrationForm() {
   const { chain: connectedChain, address } = useAccount();
 
   const { openConnectModal } = useConnectModal();
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
   const { basenameChain } = useBasenameChain();
   const { switchChain } = useSwitchChain();
@@ -62,27 +59,21 @@ export default function RegistrationForm() {
 
   const [premiumExplainerModalOpen, setPremiumExplainerModalOpen] = useState(false);
   const togglePremiumExplainerModal = useCallback(() => {
-    logEventWithContext('toggle_premium_explainer_modal', ActionType.change);
     setPremiumExplainerModalOpen((open) => !open);
-  }, [logEventWithContext, setPremiumExplainerModalOpen]);
+  }, [setPremiumExplainerModalOpen]);
 
   const [learnMoreAboutDiscountsModalOpen, setLearnMoreAboutDiscountsModalOpen] = useState(false);
   const toggleLearnMoreModal = useCallback(() => {
-    logEventWithContext('toggle_learn_more_modal', ActionType.change);
     setLearnMoreAboutDiscountsModalOpen((open) => !open);
-  }, [logEventWithContext, setLearnMoreAboutDiscountsModalOpen]);
+  }, [setLearnMoreAboutDiscountsModalOpen]);
 
   const increment = useCallback(() => {
-    logEventWithContext('registration_form_increment_year', ActionType.click);
-
     setYears((n) => n + 1);
-  }, [logEventWithContext, setYears]);
+  }, [setYears]);
 
   const decrement = useCallback(() => {
-    logEventWithContext('registration_form_decement_year', ActionType.click);
-
     setYears((n) => (n > 1 ? n - 1 : n));
-  }, [logEventWithContext, setYears]);
+  }, [setYears]);
 
   const ethUsdPrice = useEthPriceFromUniswap();
   const { data: initialPrice } = useNameRegistrationPrice(selectedName, years);

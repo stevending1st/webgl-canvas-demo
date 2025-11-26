@@ -1,9 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
 import Link from 'next/link';
-import { ActionType, ComponentType } from 'base-ui/utils/logEvent';
-import { useAnalytics } from '../../../../contexts/Analytics';
 import { ResourceCardProps } from '../resourceTypes';
 
 export default function ResourceCard({
@@ -14,8 +11,6 @@ export default function ResourceCard({
   topRight = null,
   classnames,
 }: ResourceCardProps) {
-  const { logEventWithContext } = useAnalytics();
-
   const resourceCardWrapperStyle = `
     group border-2 p-7 text-white
     duration-200
@@ -23,15 +18,9 @@ export default function ResourceCard({
     ${classnames}
   `;
 
-  const handleClick = useCallback(() => {
-    logEventWithContext(title.replace(/ /g, '_').replace(/\W/g, ''), ActionType.click, {
-      componentType: ComponentType.link,
-    });
-  }, [logEventWithContext, title]);
-
   return (
     <div key={href} className={resourceCardWrapperStyle}>
-      <Link href={href} onClick={handleClick}>
+      <Link href={href}>
         <div className="flex w-full flex-row justify-between">
           {topLeft}
           {topRight}

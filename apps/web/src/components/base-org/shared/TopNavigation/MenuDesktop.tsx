@@ -2,7 +2,6 @@ import Card from 'apps/web/src/components/base-org/Card';
 import { TopNavigationLink } from 'apps/web/src/components/base-org/shared/TopNavigation';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import AnimatedIcon from './AnimatedIcon';
-import AnalyticsProvider from 'apps/web/contexts/Analytics';
 import Link from 'apps/web/src/components/Link';
 import { BuildersDropdown } from 'apps/web/src/components/base-org/shared/TopNavigation/BuildersDropdown';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
@@ -92,38 +91,36 @@ export default function MenuDesktop({ links }: MenuDesktopProps) {
           <Card radius={13} innerClassName="bg-dark-palette-backgroundAlternate">
             <div className="flex w-full items-stretch gap-2 rounded-xl bg-dark-palette-backgroundAlternate p-2">
               {links[hoverIndex]?.subItems && (
-                <AnalyticsProvider context={links[hoverIndex].analyticContext}>
-                  <div className="flex flex-1 flex-col">
-                    {links[hoverIndex].subItems.map((subItem) => (
-                      <Link
-                        key={`link-${links[hoverIndex].name}-subitem-${subItem.name}`.toLocaleLowerCase()}
-                        onClick={onLinkClick}
-                        href={
-                          subItem.href.includes('#')
-                            ? `${subItem.href.split('#')[0]}?utm_source=dotorg&utm_medium=nav#${
-                                subItem.href.split('#')[1]
-                              }`
-                            : `${subItem.href}?utm_source=dotorg&utm_medium=nav`
-                        }
-                        target={subItem.href.startsWith('https://') ? '_blank' : undefined}
-                        className="group/sublink flex items-center justify-between rounded-lg bg-white bg-opacity-0 px-3 py-3 text-sm transition-all duration-300 hover:bg-[#3A3D45]"
-                      >
-                        <div className="flex flex-col">
-                          <span className="font-medium tracking-normal">{subItem.name}</span>
-                          {subItem.description && (
-                            // use tracking-wide to temporary offset the odd tight letter-spacing
-                            <p className="text-dark-palette-foregroundMuted font-normal text-sm tracking-wide"> 
+                <div className="flex flex-1 flex-col">
+                  {links[hoverIndex].subItems.map((subItem) => (
+                    <Link
+                      key={`link-${links[hoverIndex].name}-subitem-${subItem.name}`.toLocaleLowerCase()}
+                      onClick={onLinkClick}
+                      href={
+                        subItem.href.includes('#')
+                          ? `${subItem.href.split('#')[0]}?utm_source=dotorg&utm_medium=nav#${
+                              subItem.href.split('#')[1]
+                            }`
+                          : `${subItem.href}?utm_source=dotorg&utm_medium=nav`
+                      }
+                      target={subItem.href.startsWith('https://') ? '_blank' : undefined}
+                      className="group/sublink flex items-center justify-between rounded-lg bg-white bg-opacity-0 px-3 py-3 text-sm transition-all duration-300 hover:bg-[#3A3D45]"
+                    >
+                      <div className="flex flex-col">
+                        <span className="font-medium tracking-normal">{subItem.name}</span>
+                        {subItem.description && (
+                          // use tracking-wide to temporary offset the odd tight letter-spacing
+                          <p className="text-sm font-normal tracking-wide text-dark-palette-foregroundMuted">
                             {subItem.description}
-                            </p>
-                          )}
-                        </div>
-                        <span className="rotate-0 transform opacity-0 transition-all delay-75 duration-300 group-hover/sublink:opacity-60">
+                          </p>
+                        )}
+                      </div>
+                      <span className="rotate-0 transform opacity-0 transition-all delay-75 duration-300 group-hover/sublink:opacity-60">
                         <Icon name="arrowRight" height={16} width={16} />
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </AnalyticsProvider>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               )}
               {links[hoverIndex]?.subItems && (
                 <div className="min-h-[200px] flex-1 basis-0 overflow-hidden ">

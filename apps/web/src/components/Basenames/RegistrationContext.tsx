@@ -1,5 +1,5 @@
 'use client';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
+
 import { useErrors } from 'apps/web/contexts/Errors';
 import {
   DiscountData,
@@ -15,7 +15,6 @@ import {
   REGISTER_CONTRACT_ABI,
   REGISTER_CONTRACT_ADDRESSES,
 } from 'apps/web/src/utils/usernames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useRouter } from 'next/navigation';
 import {
   Dispatch,
@@ -102,9 +101,16 @@ export const RegistrationContext = createContext<RegistrationContextProps>({
   loadingDiscounts: true,
   discount: undefined,
   allActiveDiscounts: new Set(),
-  registerName: function () {
-    return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  registerName: async function () {},
+  reverseRecord: false,
+  setReverseRecord: function (): void {
+    throw new Error('Function not implemented.');
   },
+  hasExistingBasename: false,
+  registerNameIsPending: false,
+  registerNameError: undefined,
+  code: undefined,
 });
 
 type RegistrationProviderProps = {
@@ -140,7 +146,6 @@ export default function RegistrationProvider({ children, code }: RegistrationPro
   const router = useRouter();
 
   // Analytics
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
 
   // Username discount states
@@ -281,16 +286,10 @@ export default function RegistrationProvider({ children, code }: RegistrationPro
     });
   }, [discount, code, registrationStep, logError]);
 
-  // Log user moving through the flow
-  useEffect(() => {
-    logEventWithContext(`step_${registrationStep}`, ActionType.change);
-  }, [logEventWithContext, registrationStep]);
-
   // Log user selecting a name
   useEffect(() => {
     if (!selectedName) return;
-    logEventWithContext('selected_name', ActionType.change);
-  }, [logEventWithContext, selectedName]);
+  }, [selectedName]);
 
   const values = useMemo(() => {
     return {

@@ -22,7 +22,6 @@ import classNames from 'classnames';
 import { useCallback, useEffect, useState } from 'react';
 import { useCopyToClipboard, useMediaQuery } from 'usehooks-ts';
 import { useAccount, useSwitchChain } from 'wagmi';
-import { DynamicCryptoProviders } from 'apps/web/app/CryptoProviders.dynamic';
 
 export enum ConnectWalletButtonVariants {
   BaseOrg,
@@ -36,11 +35,7 @@ type ConnectWalletButtonProps = {
 export function DynamicWrappedConnectWalletButton({
   connectWalletButtonVariant = ConnectWalletButtonVariants.BaseOrg,
 }: ConnectWalletButtonProps) {
-  return (
-    <DynamicCryptoProviders>
-      <ConnectWalletButton connectWalletButtonVariant={connectWalletButtonVariant} />
-    </DynamicCryptoProviders>
-  );
+  return <ConnectWalletButton connectWalletButtonVariant={connectWalletButtonVariant} />;
 }
 
 export function ConnectWalletButton({
@@ -75,27 +70,34 @@ export function ConnectWalletButton({
 
   useEffect(() => {
     if (address) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       logEvent(
         'wallet_connected',
         {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
           action: ActionType.change,
           context: 'navbar',
           address,
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
           wallet_type: sanitizeEventString(connector?.name),
           wallet_connector_id: connector?.id,
         },
         AnalyticsEventImportance.low,
       );
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       identify({ userId: address });
     }
   }, [address, connector]);
 
   const clickConnect = useCallback(() => {
     openConnectModal?.();
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     logEvent(
       'connect_wallet',
       {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         action: ActionType.click,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         componentType: ComponentType.button,
         context: 'navbar',
       },

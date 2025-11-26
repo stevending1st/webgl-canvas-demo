@@ -1,7 +1,6 @@
 'use client';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
+
 import { useCallback } from 'react';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useUsernameProfile } from 'apps/web/src/components/Basenames/UsernameProfileContext';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
 import {
@@ -19,9 +18,6 @@ export default function UsernameProfileSettings() {
   const { currentWalletIsProfileEditor, setShowProfileSettings } = useUsernameProfile();
 
   const { currentSettingsTab } = useUsernameProfileSettings();
-  const { logEventWithContext } = useAnalytics();
-
-  logEventWithContext('settings_loaded', ActionType.render);
 
   const closeSettings = useCallback(() => {
     setShowProfileSettings(false);

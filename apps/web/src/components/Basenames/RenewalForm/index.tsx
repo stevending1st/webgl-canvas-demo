@@ -1,5 +1,4 @@
 import { ExclamationCircleIcon } from '@heroicons/react/16/solid';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
 import useBasenameChain, { supportedChainIds } from 'apps/web/src/hooks/useBasenameChain';
@@ -17,7 +16,6 @@ import YearSelector from 'apps/web/src/components/Basenames/YearSelector';
 
 export default function RenewalForm() {
   const { chain: connectedChain, address } = useAccount();
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
   const { basenameChain } = useBasenameChain();
   const { switchChain } = useSwitchChain();
@@ -46,12 +44,11 @@ export default function RenewalForm() {
 
   const renewName = useCallback(async () => {
     try {
-      logEventWithContext('renew_name_initiated', ActionType.click);
       await renewBasename();
     } catch (error) {
       logError(error, 'Failed to renew name');
     }
-  }, [logEventWithContext, logError, renewBasename]);
+  }, [logError, renewBasename]);
 
   const renewNameCallback = useCallback(() => {
     renewName().catch((e) => {

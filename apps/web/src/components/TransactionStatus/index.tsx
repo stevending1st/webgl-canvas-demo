@@ -1,9 +1,6 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
 import TransactionLink from 'apps/web/src/components/TransactionLink';
 import classNames from 'classnames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
-import { useEffect } from 'react';
 import { Chain, TransactionReceipt } from 'viem';
 
 export type TransactionStatusProps = {
@@ -18,12 +15,6 @@ export default function TransactionStatus({
   chainId,
   className,
 }: TransactionStatusProps) {
-  const { logEventWithContext } = useAnalytics();
-
-  useEffect(() => {
-    logEventWithContext(`show_transaction_status`, ActionType.render);
-  }, [logEventWithContext]);
-
   if (transaction.status === 'success') {
     return (
       <p className={classNames('flex items-center justify-center gap-2 text-green-50', className)}>

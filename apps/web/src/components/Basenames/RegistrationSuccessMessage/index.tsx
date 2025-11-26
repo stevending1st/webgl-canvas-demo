@@ -1,4 +1,3 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import {
   RegistrationSteps,
   useRegistration,
@@ -7,7 +6,6 @@ import { ButtonVariants } from 'apps/web/src/components/Button/Button';
 import SuccessMessage, {
   SuccessAction,
 } from 'apps/web/src/components/Basenames/shared/SuccessMessage';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useState, useMemo } from 'react';
 import { useAccount } from 'wagmi';
 import USDCClaimModal from './USDCClaimModal';
@@ -16,8 +14,6 @@ export default function RegistrationSuccessMessage() {
   const { setRegistrationStep, redirectToProfile, code } = useRegistration();
 
   const { address } = useAccount();
-
-  const { logEventWithContext } = useAnalytics();
 
   const [popupMessage, setPopupMessage] = useState<string | null>(null);
 
@@ -43,14 +39,12 @@ export default function RegistrationSuccessMessage() {
   const closePopup = useCallback(() => setPopupMessage(null), []);
 
   const customizeProfileOnClick = useCallback(() => {
-    logEventWithContext('customize_profile', ActionType.click);
     setRegistrationStep(RegistrationSteps.Profile);
-  }, [logEventWithContext, setRegistrationStep]);
+  }, [setRegistrationStep]);
 
   const goToProfileOnClick = useCallback(() => {
-    logEventWithContext('go_to_profile', ActionType.click);
     redirectToProfile();
-  }, [logEventWithContext, redirectToProfile]);
+  }, [redirectToProfile]);
 
   const actions: SuccessAction[] = useMemo(() => {
     const baseActions: SuccessAction[] = [

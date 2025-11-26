@@ -1,8 +1,6 @@
 'use client';
 
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useEffect, useState } from 'react';
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import UsernameAvatarField from 'apps/web/src/components/Basenames/UsernameAvatarField';
 import { useUsernameProfile } from 'apps/web/src/components/Basenames/UsernameProfileContext';
@@ -19,7 +17,6 @@ export default function UsernameProfileSettingsAvatar() {
   const [avatarIsLoading, setAvatarIsLoading] = useState<boolean>(false);
   const [avatarUploadAndReadyToSave, setAvatarUploadedAndReadyToSave] = useState<boolean>(false);
 
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
 
   // Write text records
@@ -89,26 +86,17 @@ export default function UsernameProfileSettingsAvatar() {
           .then((result) => {
             // set the uploaded result as the url
             if (result) {
-              logEventWithContext('avatar_upload_success', ActionType.change);
               setAvatarUploadedAndReadyToSave(true);
             }
           })
           .catch((error) => {
             logError(error, 'Failed to upload avatar');
-            logEventWithContext('avatar_upload_failed', ActionType.error);
           });
       } else {
         saveAvatar();
       }
     },
-    [
-      currentWalletIsProfileEditor,
-      avatarFile,
-      uploadFile,
-      logEventWithContext,
-      logError,
-      saveAvatar,
-    ],
+    [currentWalletIsProfileEditor, avatarFile, uploadFile, logError, saveAvatar],
   );
 
   useEffect(() => {

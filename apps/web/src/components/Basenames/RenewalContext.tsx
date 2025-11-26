@@ -1,13 +1,11 @@
 'use client';
 
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import useBasenameChain from 'apps/web/src/hooks/useBasenameChain';
 import { useRenewNameCallback } from 'apps/web/src/hooks/useRenewNameCallback';
 import { BatchCallsStatus } from 'apps/web/src/hooks/useWriteContractsWithLogs';
 import { WriteTransactionWithReceiptStatus } from 'apps/web/src/hooks/useWriteContractWithReceipt';
 import { formatBaseEthDomain, getBasenameNameExpires } from 'apps/web/src/utils/usernames';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useRouter } from 'next/navigation';
 import {
   Dispatch,
@@ -75,7 +73,6 @@ export default function RenewalProvider({ children, name }: RenewalProviderProps
 
   const { basenameChain } = useBasenameChain();
   const router = useRouter();
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
 
   const formattedName = useMemo(
@@ -151,10 +148,6 @@ export default function RenewalProvider({ children, name }: RenewalProviderProps
       void fetchExpirationDate();
     }
   }, [renewalStep, router, profilePath, fetchExpirationDate]);
-
-  useEffect(() => {
-    logEventWithContext(`renewal_step_${renewalStep}`, ActionType.change);
-  }, [logEventWithContext, renewalStep]);
 
   useEffect(() => {
     void fetchExpirationDate();

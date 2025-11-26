@@ -3,16 +3,6 @@ import './global.css';
 import localFont from 'next/font/local';
 import { Inter, Inter_Tight, Roboto_Mono } from 'next/font/google';
 
-const GOOGLE_ANALYTICS_ID = 'G-D1QGEV3B07';
-const googleAnalyticsInitScriptContent = {
-  __html: `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '${GOOGLE_ANALYTICS_ID}');
-  `,
-};
-
 const coinbaseDisplay = localFont({
   src: [
     {
@@ -216,16 +206,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta
           name="google-site-verification"
           content="lqwNRCxYlFLIcX9EiKAvE4k4ZT8JGpdWgehEIPA7y1Y"
-        />
-        <script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
-          async
-          defer
-        />
-        <script
-          id="gtag-init"
-          // eslint-disable-next-line react/no-danger -- necessary for google analytics
-          dangerouslySetInnerHTML={googleAnalyticsInitScriptContent}
         />
       </head>
 

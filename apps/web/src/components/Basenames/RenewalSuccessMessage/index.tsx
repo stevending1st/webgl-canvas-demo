@@ -1,32 +1,26 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { ButtonVariants } from 'apps/web/src/components/Button/Button';
 import SuccessMessage, {
   SuccessAction,
 } from 'apps/web/src/components/Basenames/shared/SuccessMessage';
 import { useRenewal, RenewalSteps } from 'apps/web/src/components/Basenames/RenewalContext';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
 
 export default function RenewalSuccessMessage() {
   const { redirectToProfile, setRenewalStep, expirationDate, loadingExpirationDate } = useRenewal();
-  const { logEventWithContext } = useAnalytics();
   const router = useRouter();
 
   const goToProfileOnClick = useCallback(() => {
-    logEventWithContext('renewal_go_to_profile', ActionType.click);
     redirectToProfile();
-  }, [logEventWithContext, redirectToProfile]);
+  }, [redirectToProfile]);
 
   const manageNamesOnClick = useCallback(() => {
-    logEventWithContext('renewal_manage_names', ActionType.click);
     router.push('/names');
-  }, [logEventWithContext, router]);
+  }, [router]);
 
   const renewAgainOnClick = useCallback(() => {
-    logEventWithContext('renewal_extend_again', ActionType.click);
     setRenewalStep(RenewalSteps.Form);
-  }, [logEventWithContext, setRenewalStep]);
+  }, [setRenewalStep]);
 
   const actions: SuccessAction[] = useMemo(
     () => [

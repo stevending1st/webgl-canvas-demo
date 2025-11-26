@@ -1,4 +1,3 @@
-import AnalyticsProvider from 'apps/web/contexts/Analytics';
 import Title from 'apps/web/src/components/base-org/typography/Title';
 import { TitleLevel } from 'apps/web/src/components/base-org/typography/Title/types';
 import { Icon } from 'apps/web/src/components/Icon/Icon';
@@ -39,129 +38,127 @@ type FooterCardProps = {
 
 export function BuildersDropdown({ onLinkClick }: BuildersDropdownProps) {
   return (
-    <AnalyticsProvider context="developers">
-      <Card radius={13} innerClassName="bg-dark-palette-backgroundAlternate">
-        <div className="flex flex-col gap-2.5 rounded-xl bg-dark-palette-backgroundAlternate p-2">
-          <Link
-            href="/builders"
-            onClick={onLinkClick}
-            className="flex items-center justify-between rounded-lg bg-dark-palette-secondary px-4 pb-3 pt-3 hover:bg-[#3A3D45]"
-          >
-            <div className="flex flex-col justify-center">
-              <Title level={TitleLevel.Headline} className="text-sm tracking-normal">
-                Builders
-              </Title>
-              {/* use tracking-wide to temporary offset the odd tight letter-spacing */}
-              <p className="text-sm tracking-wide text-dark-palette-foregroundMuted">
-                Start building with Base tools
-              </p>
-            </div>
-            <Icon name="arrowRight" height={16} width={16} />
-          </Link>
-          <Link
-            href="https://docs.base.org"
-            onClick={onLinkClick}
-            className="flex items-center justify-between rounded-lg bg-dark-palette-secondary px-4 pb-3 pt-3 hover:bg-[#3A3D45]"
-          >
-            <div className="flex flex-col justify-center">
-              <Title level={TitleLevel.Headline} className="text-sm tracking-normal">
-                Docs
-              </Title>
-              {/* use tracking-wide to temporary offset the odd tight letter-spacing */}
-              <p className="text-sm tracking-wide text-dark-palette-foregroundMuted">
-                Dive into the developer docs
-              </p>
-            </div>
-            <Icon name="arrowRight" height={16} width={16} />
-          </Link>
-          <div className="flex items-center justify-between rounded-lg">
-            <div className="grid w-full grid-cols-2 gap-1">
-              <ToolMiniCard
-                title="OnchainKit"
-                description="All-in-one onchain toolkit"
-                icon={onchainKit as StaticImageData}
-                href="/builders/onchainkit"
-                onLinkClick={onLinkClick}
-              />
-              <ToolMiniCard
-                title="AgentKit"
-                description="Launch your AI Agent"
-                icon={agentKit as StaticImageData}
-                href="/builders/agentkit"
-                onLinkClick={onLinkClick}
-              />
-              <ToolMiniCard
-                title="Smart Wallet"
-                description="Seamless self-custody"
-                icon={baseWallet as StaticImageData}
-                href="/builders/smart-wallet"
-                onLinkClick={onLinkClick}
-              />
-              <ToolMiniCard
-                title="Mini Apps"
-                description="Build once. Deploy anywhere"
-                icon={miniKit as StaticImageData}
-                href="/build/mini-apps"
-                onLinkClick={onLinkClick}
-              />
-            </div>
+    <Card radius={13} innerClassName="bg-dark-palette-backgroundAlternate">
+      <div className="flex flex-col gap-2.5 rounded-xl bg-dark-palette-backgroundAlternate p-2">
+        <Link
+          href="/builders"
+          onClick={onLinkClick}
+          className="flex items-center justify-between rounded-lg bg-dark-palette-secondary px-4 pb-3 pt-3 hover:bg-[#3A3D45]"
+        >
+          <div className="flex flex-col justify-center">
+            <Title level={TitleLevel.Headline} className="text-sm tracking-normal">
+              Builders
+            </Title>
+            {/* use tracking-wide to temporary offset the odd tight letter-spacing */}
+            <p className="text-sm tracking-wide text-dark-palette-foregroundMuted">
+              Start building with Base tools
+            </p>
           </div>
-          <div className="flex items-center justify-between rounded-lg bg-dark-palette-secondary py-3">
-            <div className="grid w-full grid-cols-2 gap-x-1 gap-y-2.5">
-              <FooterCard
-                label="Status Page"
-                icon={options as StaticImageData}
-                href="https://status.base.org/"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="Bug bounty"
-                icon={bug as StaticImageData}
-                href="https://hackerone.com/coinbase"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="BaseScan"
-                icon={blockchain as StaticImageData}
-                href="https://basescan.org/"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="GitHub"
-                icon={gitHubLogo as StaticImageData}
-                href="https://github.com/base"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="Engineering blog"
-                icon={blog as StaticImageData}
-                href="https://www.base.dev/blog"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="Builder stories"
-                icon={bridging as StaticImageData}
-                href="/builders/stories"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="Base Stats"
-                icon={chartVolume as StaticImageData}
-                href="https://www.base.org/stats"
-                onLinkClick={onLinkClick}
-              />
-              <FooterCard
-                label="Base Batches"
-                icon={baseBatches as StaticImageData}
-                href="https://www.basebatches.xyz"
-                onLinkClick={onLinkClick}
-              />
-            </div>
+          <Icon name="arrowRight" height={16} width={16} />
+        </Link>
+        <Link
+          href="https://docs.base.org"
+          onClick={onLinkClick}
+          className="flex items-center justify-between rounded-lg bg-dark-palette-secondary px-4 pb-3 pt-3 hover:bg-[#3A3D45]"
+        >
+          <div className="flex flex-col justify-center">
+            <Title level={TitleLevel.Headline} className="text-sm tracking-normal">
+              Docs
+            </Title>
+            {/* use tracking-wide to temporary offset the odd tight letter-spacing */}
+            <p className="text-sm tracking-wide text-dark-palette-foregroundMuted">
+              Dive into the developer docs
+            </p>
+          </div>
+          <Icon name="arrowRight" height={16} width={16} />
+        </Link>
+        <div className="flex items-center justify-between rounded-lg">
+          <div className="grid w-full grid-cols-2 gap-1">
+            <ToolMiniCard
+              title="OnchainKit"
+              description="All-in-one onchain toolkit"
+              icon={onchainKit as StaticImageData}
+              href="/builders/onchainkit"
+              onLinkClick={onLinkClick}
+            />
+            <ToolMiniCard
+              title="AgentKit"
+              description="Launch your AI Agent"
+              icon={agentKit as StaticImageData}
+              href="/builders/agentkit"
+              onLinkClick={onLinkClick}
+            />
+            <ToolMiniCard
+              title="Smart Wallet"
+              description="Seamless self-custody"
+              icon={baseWallet as StaticImageData}
+              href="/builders/smart-wallet"
+              onLinkClick={onLinkClick}
+            />
+            <ToolMiniCard
+              title="Mini Apps"
+              description="Build once. Deploy anywhere"
+              icon={miniKit as StaticImageData}
+              href="/build/mini-apps"
+              onLinkClick={onLinkClick}
+            />
           </div>
         </div>
-        {/* </div> */}
-      </Card>
-    </AnalyticsProvider>
+        <div className="flex items-center justify-between rounded-lg bg-dark-palette-secondary py-3">
+          <div className="grid w-full grid-cols-2 gap-x-1 gap-y-2.5">
+            <FooterCard
+              label="Status Page"
+              icon={options as StaticImageData}
+              href="https://status.base.org/"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="Bug bounty"
+              icon={bug as StaticImageData}
+              href="https://hackerone.com/coinbase"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="BaseScan"
+              icon={blockchain as StaticImageData}
+              href="https://basescan.org/"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="GitHub"
+              icon={gitHubLogo as StaticImageData}
+              href="https://github.com/base"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="Engineering blog"
+              icon={blog as StaticImageData}
+              href="https://www.base.dev/blog"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="Builder stories"
+              icon={bridging as StaticImageData}
+              href="/builders/stories"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="Base Stats"
+              icon={chartVolume as StaticImageData}
+              href="https://www.base.org/stats"
+              onLinkClick={onLinkClick}
+            />
+            <FooterCard
+              label="Base Batches"
+              icon={baseBatches as StaticImageData}
+              href="https://www.basebatches.xyz"
+              onLinkClick={onLinkClick}
+            />
+          </div>
+        </div>
+      </div>
+      {/* </div> */}
+    </Card>
   );
 }
 

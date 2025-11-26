@@ -6,7 +6,6 @@ import Link from 'apps/web/src/components/Link';
 import { Windows } from 'apps/web/src/components/NotFound';
 import { NotFoundTitle } from 'apps/web/src/components/NotFound/Title';
 import MobileLogo from 'apps/web/src/components/Layout/Navigation/MobileNav/MobileLogo';
-import AnalyticsProvider from 'apps/web/contexts/Analytics';
 
 export default function NotFound() {
   return (
@@ -29,16 +28,14 @@ export default function NotFound() {
             <NotFoundTitle className="-z-1 col-span-full row-start-1 mt-20 lg:mt-12" />
 
             <div className="absolute bottom-0 right-0 h-40 w-full bg-gradient-to-t from-base-white to-transparent" />
-            <AnalyticsProvider context="404">
-              <Link
-                href="/"
-                className="absolute bottom-10 right-0 min-w-[194px] max-lg:w-full max-lg:px-4 lg:right-4"
-              >
-                <Button className="w-full" variant={ButtonVariants.Primary}>
-                  Back to home
-                </Button>
-              </Link>
-            </AnalyticsProvider>
+            <Link
+              href="/"
+              className="absolute bottom-10 right-0 min-w-[194px] max-lg:w-full max-lg:px-4 lg:right-4"
+            >
+              <Button className="w-full" variant={ButtonVariants.Primary}>
+                Back to home
+              </Button>
+            </Link>
           </Container>
         </div>
       </div>
