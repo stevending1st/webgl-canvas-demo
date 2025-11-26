@@ -10,6 +10,8 @@ type InteractionState = {
   isHovered: boolean;
   isPressed: boolean;
   isGrabbing: boolean;
+  clientX: number;
+  clientY: number;
 };
 
 type AnimationState = {
@@ -43,6 +45,8 @@ export function useWebGLInteraction(
     isHovered: false,
     isPressed: false,
     isGrabbing: false,
+    clientX: -1,
+    clientY: -1,
   });
 
   const animationRef = useRef<AnimationState>({
@@ -108,11 +112,27 @@ export function useWebGLInteraction(
       // Only update if element has valid dimensions
       if (rect.width > 0 && rect.height > 0) {
         rectRef.current = rect;
+        
+        // If mouse is hovered and we have a valid position, recalculate UV with new rect
+        if (
+          stateRef.current.isHovered &&
+          stateRef.current.clientX !== -1 &&
+          stateRef.current.clientY !== -1
+        ) {
+          const x = (stateRef.current.clientX - rect.left) / rect.width;
+          const y = 1 - (stateRef.current.clientY - rect.top) / rect.height;
+          stateRef.current.mouseUV.set(
+            Math.max(0, Math.min(1, x)),
+            Math.max(0, Math.min(1, y))
+          );
+          updateUniforms();
+        }
+        
         return true;
       }
     }
     return false;
-  }, [getElement]);
+  }, [getElement, updateUniforms]);
 
   const screenToUV = useCallback((clientX: number, clientY: number): THREE.Vector2 => {
     const rect = rectRef.current;
@@ -142,6 +162,10 @@ export function useWebGLInteraction(
     scheduleInitialRect();
 
     const handleMouseMove = (e: MouseEvent) => {
+      // Store raw client coordinates
+      stateRef.current.clientX = e.clientX;
+      stateRef.current.clientY = e.clientY;
+      
       const uv = screenToUV(e.clientX, e.clientY);
       stateRef.current.mouseUV.copy(uv);
       stateRef.current.isHovered = true;
@@ -156,6 +180,8 @@ export function useWebGLInteraction(
     const handleMouseLeave = () => {
       stateRef.current.isHovered = false;
       stateRef.current.mouseUV.set(-1, -1);
+      stateRef.current.clientX = -1;
+      stateRef.current.clientY = -1;
       updateUniforms();
     };
 
@@ -205,6 +231,7 @@ export function useWebGLInteraction(
     });
     resizeObserver.observe(element);
 
+    const animationState = animationRef.current;
     return () => {
       element.removeEventListener('mousemove', handleMouseMove);
       element.removeEventListener('mouseenter', handleMouseEnter);
@@ -216,9 +243,9 @@ export function useWebGLInteraction(
       window.removeEventListener('scroll', handleScroll);
       resizeObserver.disconnect();
 
-      if (animationRef.current.animationFrameId !== null) {
-        cancelAnimationFrame(animationRef.current.animationFrameId);
-        animationRef.current.animationFrameId = null;
+      if (animationState.animationFrameId !== null) {
+        cancelAnimationFrame(animationState.animationFrameId);
+        animationState.animationFrameId = null;
       }
     };
   }, [getElement, screenToUV, updateRect, updateUniforms]);
