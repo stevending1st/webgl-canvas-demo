@@ -4,7 +4,6 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import Title from 'apps/web/src/components/base-org/typography/TitleRedesign';
 import { TitleLevel } from 'apps/web/src/components/base-org/typography/TitleRedesign/types';
-import ImageWithLoading from 'apps/web/src/components/ImageWithLoading';
 
 export default function Earn() {
   const ref = useRef(null);
@@ -32,7 +31,7 @@ export default function Earn() {
 
   return (
     <section ref={ref} className="col-span-full py-12 text-black">
-      <div className="flex flex-col gap-12 justify-between items-center md:flex-row">
+      <div className="flex flex-col items-center justify-between gap-12 md:flex-row">
         <div className="flex flex-col gap-8 md:max-w-sm">
           <Title level={TitleLevel.H1Regular}>Earn while you spend.</Title>
           <Title level={TitleLevel.H2Regular}>
@@ -40,19 +39,12 @@ export default function Earn() {
             all purchases at Shopify stores.
           </Title>
         </div>
-        <div className="flex justify-center px-6 py-40 rounded-md bg-gray-5">
+        <div className="flex justify-center rounded-md bg-gray-5 px-6 py-40">
           <motion.div
             initial={slideInAnimation.initial}
             animate={isInView ? slideInAnimation.animate : slideInAnimation.initial}
             transition={slideInAnimation.transition}
-          >
-            <ImageWithLoading
-              src="/images/basepay/earn-image.webp"
-              alt="Base Pay earn"
-              width={390}
-              height={95}
-            />
-          </motion.div>
+          />
         </div>
       </div>
     </section>

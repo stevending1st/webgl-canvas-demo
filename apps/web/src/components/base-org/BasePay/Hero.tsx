@@ -1,6 +1,5 @@
 import Title from 'apps/web/src/components/base-org/typography/TitleRedesign';
 import { TitleLevel } from 'apps/web/src/components/base-org/typography/TitleRedesign/types';
-import ImageWithLoading from 'apps/web/src/components/ImageWithLoading';
 import AsciiFluidScene from 'apps/web/src/components/WebGL/Scenes/AsciiFluidScene';
 import defaultImg from 'apps/web/public/images/backgrounds/default-old.webp';
 import {
@@ -16,9 +15,9 @@ export default function Hero() {
       <div className="relative mb-52 h-[412px] w-full lg:mb-12 lg:h-[670px] xl:h-[870px]">
         {/* AsciiFluidScene Background */}
         <div className="absolute inset-0">
-          <div className="w-full h-full">
+          <div className="h-full w-full">
             <AsciiFluidScene
-              className="flex w-full h-full"
+              className="flex h-full w-full"
               imageUrl={defaultImg.src}
               enableInteractivity
               radius={0.35}
@@ -28,24 +27,17 @@ export default function Hero() {
         </div>
 
         {/* Content Layer */}
-        <div className="flex relative z-10 flex-col gap-12 justify-start px-6 pt-12 h-full pointer-events-none md:px-10 md:pt-16 lg:px-14 lg:pt-20">
-          <div className="h-[19px] w-[82px] md:h-[33px] md:w-[142px]">
-            <ImageWithLoading
-              src="/images/basepay/logo.svg"
-              alt="Base Pay logo"
-              width={142}
-              height={33}
-            />
-          </div>
+        <div className="pointer-events-none relative z-10 flex h-full flex-col justify-start gap-12 px-6 pt-12 md:px-10 md:pt-16 lg:px-14 lg:pt-20">
+          <div className="h-[19px] w-[82px] md:h-[33px] md:w-[142px]" />
           <Title className="text-left" level={TitleLevel.H4Regular}>
             The fastest way to pay with USDC
           </Title>
 
-          <div className="flex flex-col gap-5 items-start max-w-xs md:max-w-md md:flex-row">
+          <div className="flex max-w-xs flex-col items-start gap-5 md:max-w-md md:flex-row">
             <Button
               variant={ButtonVariants.Primary}
               size={ButtonSizes.Small}
-              className="w-full pointer-events-auto"
+              className="pointer-events-auto w-full"
             >
               <Link
                 href="https://docs.base.org/base-account/guides/accept-payments"
@@ -59,7 +51,7 @@ export default function Hero() {
             <Button
               variant={ButtonVariants.Secondary}
               size={ButtonSizes.Small}
-              className="w-full pointer-events-auto"
+              className="pointer-events-auto w-full"
             >
               <Link
                 href="https://coinbaseshop.com/cart/49933861617970:1?discount=BASE10"

@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useMemo, useRef } from 'react';
 import Title from 'apps/web/src/components/base-org/typography/TitleRedesign';
 import { TitleLevel } from 'apps/web/src/components/base-org/typography/TitleRedesign/types';
-import ImageWithLoading from 'apps/web/src/components/ImageWithLoading';
 
 export default function OneClickCheckout() {
   const ref = useRef(null);
@@ -27,16 +26,9 @@ export default function OneClickCheckout() {
 
   return (
     <section ref={ref} className="col-span-full text-black file:py-12">
-      <div className="flex flex-col-reverse gap-8 justify-between items-center md:flex-row">
-        <div className="px-8 pb-8 rounded-md bg-gray-5">
-          <motion.div style={animationStyle} className="origin-top">
-            <ImageWithLoading
-              src="/images/basepay/checkout-image.webp"
-              alt="Base Pay checkout"
-              width={375}
-              height={410}
-            />
-          </motion.div>
+      <div className="flex flex-col-reverse items-center justify-between gap-8 md:flex-row">
+        <div className="rounded-md bg-gray-5 px-8 pb-8">
+          <motion.div style={animationStyle} className="origin-top" />
         </div>
         <div className="flex flex-col gap-8 md:max-w-sm">
           <Title level={TitleLevel.H1Regular}>One-click checkout.</Title>

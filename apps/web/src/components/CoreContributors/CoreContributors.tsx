@@ -2,7 +2,7 @@ import { EnsAvatarMapping } from 'apps/web/src/components/CoreContributors/EnsAv
 import Blockies from './Blockies';
 import contributorList from 'apps/web/src/components/CoreContributors/CoreContributors.json';
 import Link from 'next/link';
-import ImageAdaptive from 'apps/web/src/components/ImageAdaptive';
+import ImageAdaptive from 'apps/web/src/components/ImageAdaptive/ImageAdaptive';
 
 const owners = contributorList as unknown as EnsAvatarMapping[];
 

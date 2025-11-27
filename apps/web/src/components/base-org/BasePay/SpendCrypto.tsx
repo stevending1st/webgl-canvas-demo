@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useMemo, useRef } from 'react';
 import Title from 'apps/web/src/components/base-org/typography/TitleRedesign';
 import { TitleLevel } from 'apps/web/src/components/base-org/typography/TitleRedesign/types';
-import ImageWithLoading from 'apps/web/src/components/ImageWithLoading';
 
 export default function SpendCrypto() {
   const ref = useRef(null);
@@ -26,22 +25,15 @@ export default function SpendCrypto() {
 
   return (
     <section ref={ref} className="col-span-full py-12 text-black">
-      <div className="flex flex-col-reverse gap-12 justify-between items-center md:flex-row">
+      <div className="flex flex-col-reverse items-center justify-between gap-12 md:flex-row">
         <div className="relative flex h-80 w-96 max-w-full items-start justify-center overflow-hidden rounded-md bg-gray-5 px-8 pb-8 pt-12 md:pb-12 lg:h-[450px]">
-          <div className="flex relative justify-center items-start pt-8 w-full h-full">
+          <div className="relative flex h-full w-full items-start justify-center pt-8">
             {/* Token 1 */}
             <motion.div
               className="absolute z-[9] -translate-y-36 lg:-translate-y-40"
               style={token1Style}
             >
-              <div className="drop-shadow-sm scale-50 lg:scale-100">
-                <ImageWithLoading
-                  src="/images/partners/usdc.svg"
-                  alt="USDC token"
-                  width={134}
-                  height={134}
-                />
-              </div>
+              <div className="scale-50 drop-shadow-sm lg:scale-100" />
             </motion.div>
 
             {/* Token 2 */}
@@ -49,14 +41,7 @@ export default function SpendCrypto() {
               className="absolute z-[8] -translate-y-24 lg:-translate-y-20"
               style={token2Style}
             >
-              <div className="drop-shadow-md scale-75 lg:scale-110">
-                <ImageWithLoading
-                  src="/images/partners/usdc.svg"
-                  alt="USDC token"
-                  width={134}
-                  height={134}
-                />
-              </div>
+              <div className="scale-75 drop-shadow-md lg:scale-110" />
             </motion.div>
 
             {/* Token 3 */}
@@ -64,14 +49,7 @@ export default function SpendCrypto() {
               className="absolute z-[7] -translate-y-8 lg:translate-y-4"
               style={token3Style}
             >
-              <div className="drop-shadow-lg scale-90 lg:scale-125">
-                <ImageWithLoading
-                  src="/images/partners/usdc.svg"
-                  alt="USDC token"
-                  width={134}
-                  height={134}
-                />
-              </div>
+              <div className="scale-90 drop-shadow-lg lg:scale-125" />
             </motion.div>
 
             {/* Token 4 */}
@@ -79,14 +57,7 @@ export default function SpendCrypto() {
               className="absolute z-[6] translate-y-12 lg:translate-y-32"
               style={token4Style}
             >
-              <div className="drop-shadow-xl lg:scale-150">
-                <ImageWithLoading
-                  src="/images/partners/usdc.svg"
-                  alt="USDC token"
-                  width={134}
-                  height={134}
-                />
-              </div>
+              <div className="drop-shadow-xl lg:scale-150" />
             </motion.div>
           </div>
         </div>
