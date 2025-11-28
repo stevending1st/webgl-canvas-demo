@@ -4,11 +4,6 @@ import { useLocalStorage } from 'usehooks-ts';
 import { usePathname } from 'next/navigation';
 
 import { Icon } from '../../../Icon';
-import logEvent, {
-  ActionType,
-  AnalyticsEventImportance,
-  ComponentType,
-} from '../../../utils/logEvent';
 
 type BannerName = `${string}Banner`;
 
@@ -19,24 +14,9 @@ type BannerProps = {
 };
 
 export default function Banner({ href, text, bannerName }: BannerProps) {
-  const [isBannerVisible, setIsBannerVisible] = useLocalStorage(
-    `${bannerName}Visible`,
-    true,
-  );
+  const [isBannerVisible, setIsBannerVisible] = useLocalStorage(`${bannerName}Visible`, true);
   const pathname = usePathname();
   const isOnPage = pathname === href.split('?')[0];
-
-  const linkClick = useCallback(() => {
-    logEvent(
-      bannerName,
-      {
-        action: ActionType.click,
-        componentType: ComponentType.banner,
-        context: 'navbar',
-      },
-      AnalyticsEventImportance.high,
-    );
-  }, [logEvent, bannerName]);
 
   const hideBanner = useCallback(() => {
     setIsBannerVisible(false);
@@ -49,7 +29,7 @@ export default function Banner({ href, text, bannerName }: BannerProps) {
   return (
     <div className="bg-yellow-20 z-10 flex w-full flex-row justify-center text-black">
       <div className="bg-yellow-20 z-10 flex w-full max-w-[1440px] flex-row items-center justify-between self-center p-2 pl-8 pr-6">
-        <Link href={href} onClick={linkClick}>
+        <Link href={href}>
           <span className="text-xs underline md:text-base">{text}</span>
         </Link>
         <div className="flex flex-row items-center gap-4">

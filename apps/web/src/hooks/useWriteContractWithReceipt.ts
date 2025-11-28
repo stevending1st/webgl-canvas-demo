@@ -1,6 +1,4 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useEffect, useState } from 'react';
 import { Chain, ContractFunctionParameters } from 'viem';
 import { useAccount, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from 'wagmi';
@@ -38,7 +36,6 @@ export default function useWriteContractWithReceipt({
   eventName,
 }: UseWriteContractWithReceiptProps) {
   // Errors & Analytics
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
 
   const { chain: connectedChain } = useAccount();
@@ -83,57 +80,37 @@ export default function useWriteContractWithReceipt({
       }
       try {
         setTransactionStatus(WriteTransactionWithReceiptStatus.Initiated);
-        logEventWithContext(`${eventName}_transaction_initiated`, ActionType.change);
         await writeContractMutation(contractParameters);
 
-        logEventWithContext(`${eventName}_transaction_approved`, ActionType.change);
         setTransactionStatus(WriteTransactionWithReceiptStatus.Approved);
       } catch (error) {
         logError(error, `${eventName}_transaction_canceled`);
         setTransactionStatus(WriteTransactionWithReceiptStatus.Canceled);
       }
     },
-    [
-      chain.id,
-      connectedChain,
-      eventName,
-      logError,
-      logEventWithContext,
-      switchChainAsync,
-      writeContractMutation,
-    ],
+    [chain.id, connectedChain, eventName, switchChainAsync, writeContractMutation],
   );
 
   // Track processing onchain
   useEffect(() => {
     if (transactionReceiptIsFetching) {
       setTransactionStatus(WriteTransactionWithReceiptStatus.Processing);
-      logEventWithContext(`${eventName}_transaction_processing`, ActionType.change);
     }
-  }, [eventName, logEventWithContext, transactionReceiptIsFetching]);
+  }, [eventName, transactionReceiptIsFetching]);
 
   // Track onchain success or reverted state
   useEffect(() => {
     if (transactionReceipt?.status === 'success') {
-      logEventWithContext(`${eventName}_transaction_success`, ActionType.change);
       setTransactionStatus(WriteTransactionWithReceiptStatus.Success);
       writeContractReset();
       return;
     }
 
     if (transactionReceipt?.status === 'reverted') {
-      logEventWithContext(`${eventName}_transaction_reverted`, ActionType.change);
-
       setTransactionStatus(WriteTransactionWithReceiptStatus.Reverted);
       return;
     }
-  }, [
-    eventName,
-    logEventWithContext,
-    transactionReceipt,
-    transactionReceiptIsFetching,
-    writeContractReset,
-  ]);
+  }, [eventName, transactionReceipt, transactionReceiptIsFetching, writeContractReset]);
 
   const transactionIsLoading = writeContractIsPending || transactionReceiptIsFetching;
   const transactionIsSuccess = writeContractIsSuccess && transactionReceiptIsSuccess;

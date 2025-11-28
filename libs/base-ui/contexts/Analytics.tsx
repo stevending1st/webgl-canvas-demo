@@ -1,18 +1,13 @@
 'use client';
 
 import { isDevelopment } from '../constants';
-import logEvent, { ActionType, AnalyticsEventImportance, CCAEventData } from '../utils/logEvent';
 import React, { ReactNode, createContext, useCallback, useContext, useMemo } from 'react';
 
 export type AnalyticsContextProps = {
-  logEventWithContext: (eventName: string, action: ActionType, eventData?: CCAEventData) => void;
   fullContext: string;
 };
 
 export const AnalyticsContext = createContext<AnalyticsContextProps>({
-  logEventWithContext: function () {
-    return undefined;
-  },
   fullContext: '',
 });
 
@@ -34,7 +29,7 @@ export default function AnalyticsProvider({ children, context }: AnalyticsProvid
 
   const fullContext = [previousContext, context].filter((c) => !!c).join('_');
   const logEventWithContext = useCallback(
-    (eventName: string, action: ActionType, eventData?: CCAEventData) => {
+    (eventName: string) => {
       const sanitizedEventName = eventName.toLocaleLowerCase();
       if (typeof window === 'undefined') return;
 
@@ -42,32 +37,19 @@ export default function AnalyticsProvider({ children, context }: AnalyticsProvid
         console.log('\nlogEventWithContext: \n', {
           eventName,
           sanitizedEventName,
-          action,
           fullContext,
           page_path: window.location.pathname,
-          ...eventData,
         });
         return;
       }
-
-      logEvent(
-        sanitizedEventName, // TODO: Do we want context here?
-        {
-          action: action,
-          context: fullContext,
-          page_path: window.location.pathname,
-          ...eventData,
-        },
-        AnalyticsEventImportance.high,
-      );
     },
     [fullContext],
   );
 
-  const values = useMemo(() => ({ logEventWithContext, fullContext }), [
-    fullContext,
-    logEventWithContext,
-  ]);
+  const values = useMemo(
+    () => ({ logEventWithContext, fullContext }),
+    [fullContext, logEventWithContext],
+  );
 
   return <AnalyticsContext.Provider value={values}>{children}</AnalyticsContext.Provider>;
 }

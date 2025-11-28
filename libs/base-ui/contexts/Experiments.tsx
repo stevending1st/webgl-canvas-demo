@@ -11,7 +11,6 @@ import React, {
 import { Experiment, ExperimentClient } from '@amplitude/experiment-js-client';
 
 import { ampDeploymentKey } from '../constants';
-import logEvent, { ActionType, AnalyticsEventImportance, ComponentType } from '../utils/logEvent';
 
 declare const window: WindowWithAnalytics;
 
@@ -27,21 +26,7 @@ export default function ExperimentsProvider({ children }: ExperimentsProviderPro
 
   useEffect(() => {
     const client = Experiment.initialize(ampDeploymentKey, {
-      exposureTrackingProvider: {
-        track: (exposure) => {
-          logEvent(
-            `exposure__${exposure.flag_key}`,
-            {
-              action: ActionType.view,
-              componentType: ComponentType.page,
-              variant: exposure.variant,
-              flag_key: exposure.flag_key,
-              experiment_key: exposure.experiment_key,
-            },
-            AnalyticsEventImportance.high,
-          );
-        },
-      },
+      exposureTrackingProvider: undefined,
       userProvider: {
         getUser: () => ({
           user_id: window.ClientAnalytics.identity.userId,

@@ -1,7 +1,5 @@
-import { useAnalytics } from 'apps/web/contexts/Analytics';
 import { useErrors } from 'apps/web/contexts/Errors';
 import { decodeRawLog, USER_OPERATION_EVENT_LOG_NAME } from 'apps/web/src/utils/transactionLogs';
-import { ActionType } from 'libs/base-ui/utils/logEvent';
 import { useCallback, useEffect, useState } from 'react';
 import { Chain, TransactionReceipt } from 'viem';
 import { WriteContractsParameters } from 'viem/experimental';
@@ -68,7 +66,6 @@ export default function useWriteContractsWithLogs({
   eventName,
 }: UseWriteContractsWithLogsProps): UseWriteContractsWithLogsReturn {
   // Errors & Analytics
-  const { logEventWithContext } = useAnalytics();
   const { logError } = useErrors();
   const { atomicBatch: atomicBatchEnabled, paymasterCapabilities } = useCapabilitiesSafe({
     chainId: chain.id,
@@ -129,14 +126,12 @@ export default function useWriteContractsWithLogs({
       }
       try {
         setBatchCallsStatus(BatchCallsStatus.Initiated);
-        logEventWithContext(`${eventName}_transaction_initiated`, ActionType.change);
 
         await writeContractsAsync({
           ...writeContractParameters,
           capabilities: paymasterCapabilities,
         });
 
-        logEventWithContext(`${eventName}_transaction_approved`, ActionType.change);
         setBatchCallsStatus(BatchCallsStatus.Approved);
       } catch (error) {
         logError(error, `${eventName}_transaction_canceled`);
@@ -148,7 +143,6 @@ export default function useWriteContractsWithLogs({
       connectedChain,
       chain.id,
       switchChainAsync,
-      logEventWithContext,
       eventName,
       writeContractsAsync,
       logError,
@@ -161,13 +155,11 @@ export default function useWriteContractsWithLogs({
     // Onchain TransactionReceipt Fetching
     if (transactionReceiptIsFetching) {
       setBatchCallsStatus(BatchCallsStatus.Processing);
-      logEventWithContext(`${eventName}_transaction_processing`, ActionType.change);
       return;
     }
 
     // Onchain TransactionReceipt Reverted
     if (transactionReceipt?.status === 'reverted') {
-      logEventWithContext(`${eventName}_transaction_reverted`, ActionType.change);
       setBatchCallsStatus(BatchCallsStatus.Reverted);
       return;
     }
@@ -180,7 +172,6 @@ export default function useWriteContractsWithLogs({
         .find((decodedLog) => decodedLog?.eventName === USER_OPERATION_EVENT_LOG_NAME);
 
       if (decodedUserOperationEventLog) {
-        logEventWithContext(`${eventName}_transaction_success`, ActionType.change);
         setBatchCallsStatus(
           decodedUserOperationEventLog.args.success
             ? BatchCallsStatus.Success
@@ -192,7 +183,6 @@ export default function useWriteContractsWithLogs({
     }
   }, [
     eventName,
-    logEventWithContext,
     sendCallsResult?.receipts?.length,
     transactionReceipt,
     transactionReceiptIsFetching,
