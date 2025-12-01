@@ -25,7 +25,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "editor.codeActionsOnSave": ["source.fixAll.eslint"],
-  "eslint.packageManager": "yarn",
   "eslint.useESLintClass": true,
   "eslint.workingDirectories": [
     { "pattern": "apps/*" },
