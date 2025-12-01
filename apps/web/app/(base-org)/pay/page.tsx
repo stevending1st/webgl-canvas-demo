@@ -1,11 +1,5 @@
 import type { Metadata } from 'next';
 import Hero from 'apps/web/src/components/base-org/BasePay/Hero';
-import OneClickCheckout from 'apps/web/src/components/base-org/BasePay/OneClickCheckout';
-import BuyRealThings from 'apps/web/src/components/base-org/BasePay/BuyRealThings';
-import SpendCrypto from 'apps/web/src/components/base-org/BasePay/SpendCrypto';
-import Earn from 'apps/web/src/components/base-org/BasePay/Earn';
-import UsingBasePay from 'apps/web/src/components/base-org/BasePay/UsingBasePay';
-import AcceptBasePay from 'apps/web/src/components/base-org/BasePay/AcceptBasePay';
 import Container from 'apps/web/src/components/base-org/Container';
 import { WebGLCanvas } from 'apps/web/src/components/WebGL/WebGLCanvas';
 
@@ -31,14 +25,7 @@ export default async function Pay() {
       <Container className="lg:pt-0">
         <div className="col-span-full flex flex-col gap-12">
           <Hero />
-          <div className="flex flex-col gap-12 md:mx-14">
-            <OneClickCheckout />
-            <BuyRealThings />
-            <SpendCrypto />
-            <Earn />
-            <UsingBasePay />
-            <AcceptBasePay />
-          </div>
+          <div className="flex flex-col gap-12 md:mx-14">{/* context */}</div>
         </div>
       </Container>
     </>
