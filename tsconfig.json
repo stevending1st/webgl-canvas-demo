@@ -9,7 +9,7 @@
     "incremental": true,
     "noEmit": true,
     "outDir": "../../out/apps/web",
-    "module": "esnext",
+    "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "paths": {},
     "plugins": [
