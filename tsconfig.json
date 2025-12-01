@@ -19,7 +19,6 @@
     ],
     "rootDirs": ["."],
     "strictNullChecks": true,
-    "types": ["jest"]
   },
   "include": [
     "global.d.ts",
