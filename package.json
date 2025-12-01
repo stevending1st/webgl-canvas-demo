@@ -16,12 +16,7 @@
     "prepublishOnly": "pinst --disable",
     "postpublish": "pinst --enable"
   },
-  "workspaces": [
-    "apps/*",
-    "examples/*",
-    "libs/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*"],
   "devDependencies": {
     "@babel/preset-react": "^7.14.5",
     "@coinbase/onchaintestkit": "^1.1.0",
