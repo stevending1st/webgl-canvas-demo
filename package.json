@@ -10,14 +10,12 @@
     "build": "next build",
     "analyze": "ANALYZE=true next build",
     "dev": "next dev",
-    "dev:million": "next dev",
     "lint": "next lint",
     "postinstall": "sh -c 'if [ command -v ./node_modules/.bin/husky ]; then ./node_modules/.bin/husky install; fi;'",
     "prepublishOnly": "pinst --disable",
     "postpublish": "pinst --enable"
   },
   "dependencies": {
-    "@million/lint": "latest",
     "@next/bundle-analyzer": "^15.1.6",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-dialog": "^1.1.14",
