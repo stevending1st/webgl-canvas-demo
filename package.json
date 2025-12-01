@@ -118,7 +118,7 @@
   "engines": {
     "node": ">18.20.3"
   },
-  "packageManager": "pnpm",
+  "packageManager": "pnpm@10.15.0",
   "lint-staged": {
     "*.{ts,tsx}": "eslint --cache --fix",
     "*.{ts,tsx,css,md}": "prettier --write"
