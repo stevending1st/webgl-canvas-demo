@@ -8,18 +8,14 @@
     "outDir": "../../out/apps/web",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "paths": {
-      "base-ui": [
-        "../../libs/base-ui"
-      ]
-    },
+    "paths": {},
     "plugins": [
       {
         "name": "next"
       }
     ],
     "strictNullChecks": true,
-    "types": ["jest", "@testing-library/jest-dom"]
+    "types": ["jest"]
   },
   "include": [
     "global.d.ts",
@@ -30,9 +26,5 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [],
-  "references": [
-    {
-      "path": "../../libs/base-ui"
-    }
-  ]
+  "references": []
 }

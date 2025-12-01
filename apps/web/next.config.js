@@ -144,7 +144,6 @@ const contentSecurityPolicy = {
     'https://i.seadn.io/', // ens avatars
     'https://ipfs.io', // ipfs ens avatar resolution
     'https://cloudflare-ipfs.com', // ipfs Cloudflare ens avatar resolution
-    'https://res.cloudinary.com',
     `https://${process.env.NEXT_PUBLIC_PINATA_GATEWAY_URL}`,
     'https://img.reservoir.tools', // reservoir
     'https://d3r81g40ycuhqg.cloudfront.net/', // OCK Earn component
@@ -198,7 +197,6 @@ module.exports = MillionLint.next({
 })(
   extendBaseConfig(
     {
-      transpilePackages: ['base-ui'],
       i18n: {
         locales: ['en'],
         defaultLocale: 'en',
