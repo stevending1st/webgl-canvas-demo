@@ -1,6 +1,17 @@
 module.exports = {
   root: true,
   reportUnusedDisableDirectives: true,
+  plugins: ['react-perf', 'relay', '@typescript-eslint', 'import'],
+  extends: [
+    'airbnb-typescript/base',
+    'airbnb/rules/react',
+    'airbnb/rules/react-a11y',
+    'plugin:relay/strict',
+    'next',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'eslint-config-prettier',
+  ],
   overrides: [
     // Docusaurus, Storybook
     {
@@ -18,16 +29,18 @@ module.exports = {
   ],
   parserOptions: {
     EXPERIMENTAL_useProjectService: true,
+    project: ['./tsconfig.json'],
+    tsconfigRootDir: __dirname,
   },
-  plugins: ['react-perf', 'relay', '@typescript-eslint', 'import'],
-  extends: [
-    'airbnb-typescript/base',
-    'airbnb/rules/react',
-    'airbnb/rules/react-a11y',
-    'plugin:relay/strict',
-  ],
+  settings: {
+    next: {
+      rootDir: __dirname,
+    },
+  },
   rules: {
-    'import/extensions': ['error', 'never'],
+    // Does not work with `:` aliases
+    'import/extensions': 'off',
+
     'react/destructuring-assignment': 'off',
     'react/jsx-filename-extension': ['error', { extensions: ['.jsx', '.tsx', '.mdx'] }],
     'react/react-in-jsx-scope': 'off',

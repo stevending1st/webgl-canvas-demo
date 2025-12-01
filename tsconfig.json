@@ -1,10 +1,34 @@
 {
-  "extends": "./tsconfig.projectOptions.json",
-  "include": [],
-  "files": [],
-  "references": [
-    {
-      "path": "apps/web"
-    }
-  ]
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "preserve",
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": false,
+    "incremental": true,
+    "noEmit": true,
+    "outDir": "../../out/apps/web",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {},
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "rootDirs": ["."],
+    "strictNullChecks": true,
+    "types": ["jest"]
+  },
+  "include": [
+    "global.d.ts",
+    "next-env.d.ts",
+    "**/*",
+    "**/*.json",
+    "../../types/**/*",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [],
+  "references": []
 }

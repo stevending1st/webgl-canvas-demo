@@ -9,6 +9,7 @@ module.exports = {
   trailingComma: 'all',
   useTabs: false,
   embeddedLanguageFormatting: 'off',
+  plugins: [require('prettier-plugin-tailwindcss')],
   overrides: [
     {
       files: '*.json',

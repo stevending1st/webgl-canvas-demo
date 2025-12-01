@@ -1,0 +1,33 @@
+import type { Metadata } from 'next';
+import Hero from 'src/components/base-org/BasePay/Hero';
+import Container from 'src/components/base-org/Container';
+import { WebGLCanvas } from 'src/components/WebGL/WebGLCanvas';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://base.org'),
+  title: 'Base Pay',
+  description: 'The fastest way to pay with USDC.',
+  openGraph: {
+    title: 'Base Pay',
+    description: 'The fastest way to pay with USDC.',
+    url: '/base-pay',
+  },
+};
+
+export default async function Pay() {
+  return (
+    <>
+      <div id="webgl-canvas" className="absolute left-0 top-0 h-full w-full overflow-hidden">
+        <div className="-z-1 h-full w-full">
+          <WebGLCanvas />
+        </div>
+      </div>
+      <Container className="lg:pt-0">
+        <div className="col-span-full flex flex-col gap-12">
+          <Hero />
+          <div className="flex flex-col gap-12 md:mx-14">{/* context */}</div>
+        </div>
+      </Container>
+    </>
+  );
+}

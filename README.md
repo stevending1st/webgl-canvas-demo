@@ -101,7 +101,7 @@ base.org.
 
 4. Add your project's logo:
 
-   - Place a 192x192 pixel PNG/WebP file in `apps/web/public/images/partners/`
+   - Place a 192x192 pixel PNG/WebP file in `public/images/partners/`
    - Name should match what you specified in imageUrl
    - Use an App/Play Store style icon (not a full wordmark)
 

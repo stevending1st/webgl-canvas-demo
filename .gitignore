@@ -80,3 +80,7 @@ persisted_queries.json
 .eslintcache
 
 .vercel
+.env*.local
+
+# Million Lint
+.million/store.json
